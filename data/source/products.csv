@@ -1,0 +1,11 @@
+product_id,product_name,category,price,stock_quantity
+201,Wireless Mouse,Electronics,799.00,120
+202,Mechanical Keyboard,Electronics,2499.00,45
+203,USB-C Cable,electronics,399.00,200
+204,Laptop Stand,Accessories,1299.00,60
+205,"  Bluetooth Speaker  ",Electronics,1899.00,35
+206,Office Chair,Furniture,7499.00,15
+207,Notebook,Stationery,149.00,300
+208,Water Bottle,Lifestyle,599.00,80
+209,Desk Lamp,Furniture,999.00,0
+210,Wireless Headphones,Electronics,2999.00,25

@@ -221,3 +221,15 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# Local database credentials
+.env
+.env.*
+!.env.example
+
+# Generated test reports and logs
+reports/
+logs/
+*.log
+
+# Virtual environment
+venv/

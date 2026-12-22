@@ -1,0 +1,11 @@
+customer_id,full_name,email,city,created_at
+101,Arjun Reddy,arjun@example.com,Bengaluru,2026-10-01
+102,Priya Sharma,priya@example.com,Hyderabad,2026-10-03
+103,Rahul Kumar,RAHUL@example.com,Chennai,2026-10-05
+104,Sneha Patel,sneha@example.com,Mumbai,2026-10-08
+105,Vikram Singh,vikram@example.com,Delhi,2026-10-12
+106,"  Ananya Rao  ",ananya@example.com,Bengaluru,2026-10-15
+107,Karthik Nair,karthik@example.com,Kochi,2026-10-18
+108,Divya Reddy,divya@example.com,hyderabad,2026-10-20
+109,Rohan Mehta,rohan@example.com,Pune,2026-10-23
+110,Meera Iyer,meera@example.com,Chennai,2026-10-25
