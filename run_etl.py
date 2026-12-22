@@ -1,3 +1,5 @@
+import logging
+
 from etl.extract import extract_data
 from etl.transform import (
     transform_customers,
@@ -7,30 +9,46 @@ from etl.transform import (
 from etl.validate import validate_data
 from etl.load import load_data
 
+logger = logging.getLogger(__name__)
+
 
 def run_etl():
-    print("Starting ETL pipeline...")
+    logger.info("Starting ETL pipeline")
 
-    customers, products, orders = extract_data()
-    print("Extraction completed")
+    try:
+        customers, products, orders = extract_data()
 
-    customers = transform_customers(customers)
-    products = transform_products(products)
-    orders = transform_orders(orders)
-    print("Transformation completed")
+        logger.info(
+            "Extracted %d customers, %d products and %d orders",
+            len(customers),
+            len(products),
+            len(orders),
+        )
 
-    validate_data(customers, products, orders)
-    print("Data validation passed")
+        customers = transform_customers(customers)
+        products = transform_products(products)
+        orders = transform_orders(orders)
 
-    load_data(customers, products, orders)
-    print("Data loaded successfully")
+        logger.info("Data transformation completed")
 
-    print(f"Customers: {len(customers)}")
-    print(f"Products: {len(products)}")
-    print(f"Orders: {len(orders)}")
+        validate_data(customers, products, orders)
+        logger.info("Data validation passed")
 
-    print("ETL pipeline completed successfully")
+        load_data(customers, products, orders)
+        logger.info("Data loaded into PostgreSQL successfully")
+
+    except Exception:
+        logger.exception("ETL pipeline failed")
+        raise
+
+    logger.info("ETL pipeline completed successfully")
 
 
 if __name__ == "__main__":
+    logging.basicConfig(
+        level=logging.INFO,
+        format="%(asctime)s | %(levelname)s | %(message)s",
+        datefmt="%Y-%m-%d %H:%M:%S",
+    )
+
     run_etl()
